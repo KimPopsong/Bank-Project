@@ -10,6 +10,7 @@
 using namespace IDIS;
 
 const int THREAD_NUMBER = 1000;
+const int MAX_ACCOUNT_NUMBER = 1;
 
 int main()
 {
@@ -18,7 +19,7 @@ int main()
 
     std::vector<std::thread> threads;
 
-    for (int i = 1; i <= 5; i++) // 계좌 개설
+    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) // 계좌 개설
     {
         accounts[i] = bank.accountOpen(i, std::string("김대성") + std::to_string(i));
     }
@@ -40,7 +41,7 @@ int main()
 
     threads.clear();
 
-    for (int i = 1; i <= 5; i++)
+    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++)
     {
         std::cout << i << "번 계좌 잔액 : " << bank.getBalance(accounts[i]) << std::endl;
     }
