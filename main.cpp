@@ -41,7 +41,7 @@ void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
 template <class BankType>
 void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::string title)
 {
-    std::cout << title << " 적용 계좌" << std::endl;
+    std::cout << title << " 계좌" << std::endl;
 
     for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++)
     {
