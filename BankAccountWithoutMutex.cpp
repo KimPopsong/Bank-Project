@@ -1,7 +1,7 @@
 #include <limits>
 
 #include "BankAccountWithoutMutex.h" //<---현재 모듈이 위치한 동일 디렉토리 경로 헤더 파일 위치.
-                         //<---한줄 띄우고.
+                                     //<---한줄 띄우고.
 //////////////////////////////////////////////////////////////// <---코드 섹션 나눔.
 
 using namespace IDIS;
@@ -67,8 +67,6 @@ bool BankAccountWithoutMutex::withdraw(std::int64_t amount)
 
     return true;
 }
-
-//@}
 //<---한줄 띄우고.
 //<---한줄 띄우고.
 // <EOF>

@@ -18,7 +18,7 @@
 
  아이디스 기본 네임스페이스.
  */
-// TODO 로그?
+
 namespace IDIS
 {
 
@@ -67,12 +67,14 @@ namespace IDIS
         bool transferTo(BankAccountWithoutMutex& toAccount, int64_t amount);
         bool deposit(std::int64_t amount);
         bool withdraw(std::int64_t amount);
+        //@}
     };
 
 } // namespace IDIS
 
 /////////////////////////////////////////////////////////////////////////
-#endif // IDIS_BANK_ACCOUNT_WITHOUT_MUTEX_H
+
+#endif // _BANK_ACCOUNT_WITHOUT_MUTEX_H
        //<--- 한줄 띄우고.
        //<--- 한줄 띄우고.
        // <EOF>

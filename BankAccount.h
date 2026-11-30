@@ -19,7 +19,7 @@
 
  아이디스 기본 네임스페이스.
  */
-// TODO 로그?
+
 namespace IDIS
 {
 
@@ -61,9 +61,7 @@ namespace IDIS
         long ownerId;
         std::string ownerName;
         std::string accountNumber;
-
         std::int64_t balance = 0L;
-
         std::mutex accountMutex;
 
     public:
@@ -71,6 +69,7 @@ namespace IDIS
         bool transferTo(BankAccount& toAccount, int64_t amount);
         bool deposit(std::int64_t amount);
         bool withdraw(std::int64_t amount);
+        //@}
     };
 
 } // namespace IDIS

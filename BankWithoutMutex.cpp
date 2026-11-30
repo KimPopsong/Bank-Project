@@ -108,10 +108,7 @@ std::string BankWithoutMutex::accountOpen(long ownerId, std::string ownerName)
             return accountNumber;
         }
     }
-}
-
-/////////////////////////////////////////////////////////////////////////
-//@}                                              //<---코드 그룹 종료.
+}                                    //<---코드 그룹 종료.
 //<--- 한줄 띄우고.
 //<--- 한줄 띄우고.
 // <EOF>

@@ -71,13 +71,14 @@ namespace IDIS
         bool depositMoney(std::string accountNumber, int64_t amount);         // 입금
         bool withdrawMoney(std::string accountNumber, int64_t amount);        // 출금
         std::string accountOpen(long ownerId, std::string ownerName);         // 계좌 개설
+                                                                              //@}
     };
 
 }; // namespace IDIS
 
 /////////////////////////////////////////////////////////////////////////
 
-#endif // IDIS_BANK_WITHOUT_MUTEX_H
+#endif // _BANK_WITHOUT_MUTEX_H
        //<--- 한줄 띄우고.
        //<--- 한줄 띄우고.
        // <EOF>
