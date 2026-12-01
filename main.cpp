@@ -51,16 +51,16 @@ void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::st
 
 int main()
 {
-    Bank bank("대성은행", "012345");
-    BankWithoutMutex bankWithoutMutex("뮤텍스없는은행", "000000");
+    Bank bank("뮤텍스 적용 은행", "000000");
+    BankWithoutMutex bankWithoutMutex("뮤텍스 미적용 은행", "000001");
 
     std::map<int, std::string> accounts;
     std::map<int, std::string> accountsWithoutMutex;
 
-    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) // mutex 적용 계좌 개설
+    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) // 계좌 개설
     {
-        accounts[i] = bank.accountOpen(i, std::string("김대성") + std::to_string(i));
-        accountsWithoutMutex[i] = bankWithoutMutex.accountOpen(i, std::string("김대성_뮤텍스_없음") + std::to_string(i));
+        accounts[i] = bank.accountOpen(i, std::string("뮤텍스 적용 계좌") + std::to_string(i));
+        accountsWithoutMutex[i] = bankWithoutMutex.accountOpen(i, std::string("뮤텍스 미적용 계좌") + std::to_string(i));
     }
 
     runDeposit(bank, accounts);                         // 뮤텍스 적용 계좌 입금
