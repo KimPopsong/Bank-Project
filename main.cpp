@@ -10,9 +10,9 @@
 
 using namespace IDIS;
 
-const int THREAD_NUMBER = 1000;
-const int LOOP_NUMBER = 1000;
-const int MAX_ACCOUNT_NUMBER = 1;
+const int THREAD_NUMBER = 10;
+const int LOOP_NUMBER = 100000;
+const int MAX_ACCOUNT_NUMBER = 2;
 
 template <class BankType>
 void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
@@ -31,6 +31,22 @@ void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
                 }
             } });
     }
+
+    for (auto& thread : threads)
+    {
+        thread.join();
+    }
+}
+
+template <class BankType>
+void runTransferMoney(BankType& bk, const std::map<int, std::string>& accs)
+{
+    std::vector<std::thread> threads;
+
+   
+
+
+    
 
     for (auto& thread : threads)
     {
@@ -68,4 +84,7 @@ int main()
 
     printAccounts(bank, accounts, "Mutex 적용");
     printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용");
+
+    runTransferMoney(bank, accounts);  // 뮤텍스 적용 게좌 송금
+    runTransferMoney(bankWithoutMutex, accountsWithoutMutex);  // 뮤텍스 적용 계좌 송금
 }
