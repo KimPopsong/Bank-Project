@@ -1,0 +1,8 @@
+(
+  build_dir=$(mktemp -d) || exit 1
+  trap 'rm -f -- "$build_dir/test_project"; rmdir -- "$build_dir"' EXIT
+
+  g++ -std=c++17 -Wall -Wextra -Wpedantic -pthread *.cpp \
+    -o "$build_dir/test_project" &&
+    "$build_dir/test_project"
+)
