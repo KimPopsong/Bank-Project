@@ -19,21 +19,17 @@ void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
 {
     std::vector<std::thread> threads;
 
-    for (int i = 0; i < THREAD_NUMBER; ++i)
-    {
-        for (auto& account : accs)
-        {
-            threads.emplace_back([&bk, &account]()
-                                 {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
-                bk.depositMoney(account.second, 1);
-            } });
+    for (int i = 0; i < THREAD_NUMBER; ++i) {
+        for (auto& account : accs) {
+            threads.emplace_back([&bk, &account]() {
+                for (int j = 0; j < LOOP_NUMBER; ++j) {
+                    bk.depositMoney(account.second, 1);
+                }
+            });
         }
     }
 
-    for (auto& thread : threads)
-    {
+    for (auto& thread : threads) {
         thread.join();
     }
 }
@@ -43,18 +39,15 @@ void runTransferMoney(BankType& bk, const std::string& accountFrom, const std::s
 {
     std::vector<std::thread> threads;
 
-    for (int i = 0; i < THREAD_NUMBER; ++i)
-    {
-        threads.emplace_back([&bk, &accountFrom, &accountTo]()
-                             {
+    for (int i = 0; i < THREAD_NUMBER; ++i) {
+        threads.emplace_back([&bk, &accountFrom, &accountTo]() {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
                 bk.transferMoney(accountFrom, accountTo, 1);
             } });
     }
 
-    for (auto& thread : threads)
-    {
+    for (auto& thread : threads) {
         thread.join();
     }
 }
@@ -67,54 +60,45 @@ void runConcurrentTransactions(BankType& bk, const std::string& account1, const 
     std::vector<std::thread> threadTransferMoneyFromOneToTwo;
     std::vector<std::thread> threadTransferMoneyFromTwoToOne;
 
-    for (int i = 0; i < THREAD_NUMBER; ++i)
-    {
-        threadDeposit.emplace_back([&bk, &account1]()
-                                   {
+    for (int i = 0; i < THREAD_NUMBER; ++i) {
+        threadDeposit.emplace_back([&bk, &account1]() {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
                 bk.depositMoney(account1, 1);
             } });
 
-        threadWithdraw.emplace_back([&bk, &account1]()
-                                    {
+        threadWithdraw.emplace_back([&bk, &account1]() {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
                 bk.withdrawMoney(account1, 1);
             } });
 
-        threadTransferMoneyFromOneToTwo.emplace_back([&bk, &account1, &account2]()
-                                                     {
+        threadTransferMoneyFromOneToTwo.emplace_back([&bk, &account1, &account2]() {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
                 bk.transferMoney(account1, account2, 1);
             } });
 
-        threadTransferMoneyFromTwoToOne.emplace_back([&bk, &account2, &account1]()
-                                                     {
+        threadTransferMoneyFromTwoToOne.emplace_back([&bk, &account2, &account1]() {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
                 bk.transferMoney(account2, account1, 1);
             } });
     }
 
-    for (auto& thread : threadDeposit)
-    {
+    for (auto& thread : threadDeposit) {
         thread.join();
     }
 
-    for (auto& thread : threadWithdraw)
-    {
+    for (auto& thread : threadWithdraw) {
         thread.join();
     }
 
-    for (auto& thread : threadTransferMoneyFromOneToTwo)
-    {
+    for (auto& thread : threadTransferMoneyFromOneToTwo) {
         thread.join();
     }
 
-    for (auto& thread : threadTransferMoneyFromTwoToOne)
-    {
+    for (auto& thread : threadTransferMoneyFromTwoToOne) {
         thread.join();
     }
 }
@@ -125,8 +109,7 @@ void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::st
     std::cout << "-----------------------------------------" << std::endl;
     std::cout << title << std::endl;
 
-    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++)
-    {
+    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) {
         std::cout << i << "번 계좌 잔액 : " << bk.getBalance(accs.at(i)) << std::endl;
     }
 }
@@ -134,17 +117,14 @@ void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::st
 template <class BankType>
 void clearAccounts(BankType& bk, const std::map<int, std::string>& accs, int64_t amount)
 {
-    for (const auto& account : accs)
-    {
+    for (const auto& account : accs) {
         int64_t balance = bk.getBalance(account.second);
 
-        if (balance > amount)
-        {
+        if (balance > amount) {
             bk.withdrawMoney(account.second, balance - amount);
         }
 
-        else
-        {
+        else {
             bk.depositMoney(account.second, amount - balance);
         }
     }

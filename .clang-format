@@ -1,0 +1,23 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+NamespaceIndentation: All
+AccessModifierOffset: -4
+ColumnLimit: 0
+DerivePointerAlignment: false
+ReferenceAlignment: Left
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterClass: true
+  AfterControlStatement: Never
+  AfterEnum: true
+  AfterExternBlock: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterObjCDeclaration: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: false
+  BeforeElse: false
+  BeforeLambdaBody: false
+AllowShortFunctionsOnASingleLine: None

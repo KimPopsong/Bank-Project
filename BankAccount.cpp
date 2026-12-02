@@ -11,20 +11,17 @@ std::int64_t BankAccount::getBalance() const
 
 bool BankAccount::transferTo(BankAccount& toAccount, int64_t amount)
 {
-    if (this == &toAccount || amount <= 0)
-    {
+    if (this == &toAccount || amount <= 0) {
         return false;
     }
 
     std::scoped_lock lock(accountMutex, toAccount.accountMutex);
-    
-    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount.balance)
-    {
+
+    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount.balance) {
         return false;
     }
 
-    if (amount > this->balance)
-    {
+    if (amount > this->balance) {
         return false;
     }
 
@@ -36,15 +33,13 @@ bool BankAccount::transferTo(BankAccount& toAccount, int64_t amount)
 
 bool BankAccount::deposit(std::int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
     std::lock_guard<std::mutex> lock(accountMutex);
 
-    if (amount > std::numeric_limits<std::int64_t>::max() - balance)
-    {
+    if (amount > std::numeric_limits<std::int64_t>::max() - balance) {
         return false;
     }
 
@@ -55,15 +50,13 @@ bool BankAccount::deposit(std::int64_t amount)
 
 bool BankAccount::withdraw(std::int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
     std::lock_guard<std::mutex> lock(accountMutex);
 
-    if (amount > balance)
-    {
+    if (amount > balance) {
         return false;
     }
 

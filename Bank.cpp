@@ -21,8 +21,7 @@ std::int64_t Bank::getBalance(std::string accountNumber) const
 {
     auto accountIter = accounts.find(accountNumber);
 
-    if (accountIter == accounts.end())
-    {
+    if (accountIter == accounts.end()) {
         return false;
     }
 
@@ -33,24 +32,21 @@ std::int64_t Bank::getBalance(std::string accountNumber) const
 
 bool Bank::transferMoney(std::string from, std::string to, int64_t amount)
 {
-    if (from == to)
-    {
+    if (from == to) {
         return false;
     }
 
     auto fromIter = accounts.find(from);
     auto toIter = accounts.find(to);
 
-    if (fromIter == accounts.end() || toIter == accounts.end())
-    {
+    if (fromIter == accounts.end() || toIter == accounts.end()) {
         return false;
     }
 
     BankAccount& fromAccount = fromIter->second;
     BankAccount& toAccount = toIter->second;
 
-    if (amount > fromAccount.getBalance())
-    {
+    if (amount > fromAccount.getBalance()) {
         return false;
     }
 
@@ -59,8 +55,7 @@ bool Bank::transferMoney(std::string from, std::string to, int64_t amount)
 
 bool Bank::depositMoney(std::string accountNumber, int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
@@ -68,8 +63,7 @@ bool Bank::depositMoney(std::string accountNumber, int64_t amount)
 
     auto accountIter = accounts.find(accountNumber);
 
-    if (accountIter == accounts.end())
-    {
+    if (accountIter == accounts.end()) {
         return false;
     }
 
@@ -82,8 +76,7 @@ bool Bank::depositMoney(std::string accountNumber, int64_t amount)
 
 bool Bank::withdrawMoney(std::string accountNumber, int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
@@ -91,8 +84,7 @@ bool Bank::withdrawMoney(std::string accountNumber, int64_t amount)
 
     auto accountIter = accounts.find(accountNumber);
 
-    if (accountIter == accounts.end())
-    {
+    if (accountIter == accounts.end()) {
         return false;
     }
 
@@ -105,13 +97,11 @@ bool Bank::withdrawMoney(std::string accountNumber, int64_t amount)
 
 std::string Bank::accountOpen(long ownerId, std::string ownerName)
 {
-    while (true)
-    {
+    while (true) {
         std::string accountNumber = makeAccountNumber();
 
         std::lock_guard<std::mutex> lock(accountsMutex);
-        if (accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second)
-        {
+        if (accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
             return accountNumber;
         }
     }

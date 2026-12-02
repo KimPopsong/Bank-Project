@@ -13,18 +13,15 @@ std::int64_t BankAccountWithoutMutex::getBalance() const
 
 bool BankAccountWithoutMutex::transferTo(BankAccountWithoutMutex& toAccount, int64_t amount)
 {
-    if (this == &toAccount || amount <= 0)
-    {
+    if (this == &toAccount || amount <= 0) {
         return false;
     }
 
-    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount.balance)
-    {
+    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount.balance) {
         return false;
     }
 
-    if (amount > this->balance)
-    {
+    if (amount > this->balance) {
         return false;
     }
 
@@ -36,13 +33,11 @@ bool BankAccountWithoutMutex::transferTo(BankAccountWithoutMutex& toAccount, int
 
 bool BankAccountWithoutMutex::deposit(std::int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
-    if (amount > std::numeric_limits<std::int64_t>::max() - balance)
-    {
+    if (amount > std::numeric_limits<std::int64_t>::max() - balance) {
         return false;
     }
 
@@ -53,13 +48,11 @@ bool BankAccountWithoutMutex::deposit(std::int64_t amount)
 
 bool BankAccountWithoutMutex::withdraw(std::int64_t amount)
 {
-    if (amount <= 0)
-    {
+    if (amount <= 0) {
         return false;
     }
 
-    if (amount > balance)
-    {
+    if (amount > balance) {
         return false;
     }
 
