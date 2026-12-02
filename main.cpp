@@ -119,7 +119,7 @@ void runConcurrentTransactions(BankType& bk, const std::string& account1, const 
 template <class BankType>
 void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::string title)
 {
-    std::cout << "=========================================" << std::endl;
+    std::cout << "-----------------------------------------" << std::endl;
     std::cout << title << std::endl;
 
     for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++)
@@ -163,10 +163,14 @@ int main()
 
     /////////////////////////////////////////////////////////////////////////
 
+    clearAccounts(bank, accounts, THREAD_NUMBER * LOOP_NUMBER);
+    clearAccounts(bankWithoutMutex, accountsWithoutMutex, THREAD_NUMBER * LOOP_NUMBER);
+
     runDeposit(bank, accounts[1]);                         // 뮤텍스 적용 계좌 입금
     runDeposit(bankWithoutMutex, accountsWithoutMutex[1]); // 뮤텍스 미적용 계좌 입금
     printAccounts(bank, accounts, "Mutex 적용 계좌 입금");
     printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 입금");
+    std::cout << "=========================================" << std::endl;
 
     clearAccounts(bank, accounts, THREAD_NUMBER * LOOP_NUMBER);
     clearAccounts(bankWithoutMutex, accountsWithoutMutex, THREAD_NUMBER * LOOP_NUMBER);
@@ -175,6 +179,7 @@ int main()
     runTransferMoney(bankWithoutMutex, accountsWithoutMutex[1], accountsWithoutMutex[2]); // 뮤텍스 적용 계좌 송금
     printAccounts(bank, accounts, "Mutex 적용 계좌 송금(1번 -> 2번)");
     printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 송금(1번 -> 2번)");
+    std::cout << "=========================================" << std::endl;
 
     clearAccounts(bank, accounts, THREAD_NUMBER * LOOP_NUMBER);
     clearAccounts(bankWithoutMutex, accountsWithoutMutex, THREAD_NUMBER * LOOP_NUMBER);
@@ -183,4 +188,5 @@ int main()
     runConcurrentTransactions(bankWithoutMutex, accountsWithoutMutex[1], accountsWithoutMutex[2]);
     printAccounts(bank, accounts, "Mutex 적용 계좌 복합 테스트");
     printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 복합 테스트");
+    std::cout << "=========================================" << std::endl;
 }
