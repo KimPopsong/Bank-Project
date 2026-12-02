@@ -39,14 +39,19 @@ void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
 }
 
 template <class BankType>
-void runTransferMoney(BankType& bk, const std::map<int, std::string>& accs)
+void runTransferMoney(BankType& bk, const std::string& accountFrom, const std::string& accountTo)
 {
     std::vector<std::thread> threads;
 
-   
-
-
-    
+    for (int i = 0; i < THREAD_NUMBER; ++i)
+    {
+        threads.emplace_back([&bk, &accountFrom, &accountTo]()
+                             {
+            for (int j = 0; j < LOOP_NUMBER; ++j)
+            {
+                bk.transferMoney(accountFrom, accountTo, 1);
+            } });
+    }
 
     for (auto& thread : threads)
     {
@@ -57,7 +62,8 @@ void runTransferMoney(BankType& bk, const std::map<int, std::string>& accs)
 template <class BankType>
 void printAccounts(BankType& bk, const std::map<int, std::string>& accs, std::string title)
 {
-    std::cout << title << " 계좌" << std::endl;
+    std::cout << "=====================================" << std::endl;
+    std::cout << title << std::endl;
 
     for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++)
     {
@@ -82,9 +88,12 @@ int main()
     runDeposit(bank, accounts);                         // 뮤텍스 적용 계좌 입금
     runDeposit(bankWithoutMutex, accountsWithoutMutex); // 뮤텍스 미적용 계좌 입금
 
-    printAccounts(bank, accounts, "Mutex 적용");
-    printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용");
+    printAccounts(bank, accounts, "Mutex 적용 계좌 입금");
+    printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 입금");
 
-    runTransferMoney(bank, accounts);  // 뮤텍스 적용 게좌 송금
-    runTransferMoney(bankWithoutMutex, accountsWithoutMutex);  // 뮤텍스 적용 계좌 송금
+    runTransferMoney(bank, accounts[1], accounts[2]);                                     // 뮤텍스 적용 계좌 송금
+    runTransferMoney(bankWithoutMutex, accountsWithoutMutex[1], accountsWithoutMutex[2]); // 뮤텍스 적용 계좌 송금
+
+    printAccounts(bank, accounts, "Mutex 적용 계좌 송금(1번 -> 2번)");
+    printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 송금(1번 -> 2번)");
 }
