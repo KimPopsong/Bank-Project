@@ -54,9 +54,7 @@ bool Bank::transferMoney(std::string from, std::string to, int64_t amount)
         return false;
     }
 
-    fromAccount.transferTo(toAccount, amount);
-
-    return true;
+    return fromAccount.transferTo(toAccount, amount);
 }
 
 bool Bank::depositMoney(std::string accountNumber, int64_t amount)
