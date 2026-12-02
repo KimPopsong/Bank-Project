@@ -15,18 +15,21 @@ const int LOOP_NUMBER = 1000;
 const int MAX_ACCOUNT_NUMBER = 2;
 
 template <class BankType>
-void runDeposit(BankType& bk, const std::string& account)
+void runDeposit(BankType& bk, const std::map<int, std::string>& accs)
 {
     std::vector<std::thread> threads;
 
     for (int i = 0; i < THREAD_NUMBER; ++i)
     {
-        threads.emplace_back([&bk, &account]()
-                             {
+        for (auto& account : accs)
+        {
+            threads.emplace_back([&bk, &account]()
+                                 {
             for (int j = 0; j < LOOP_NUMBER; ++j)
             {
-                    bk.depositMoney(account, 1);
+                bk.depositMoney(account.second, 1);
             } });
+        }
     }
 
     for (auto& thread : threads)
@@ -166,8 +169,8 @@ int main()
     clearAccounts(bank, accounts, THREAD_NUMBER * LOOP_NUMBER);
     clearAccounts(bankWithoutMutex, accountsWithoutMutex, THREAD_NUMBER * LOOP_NUMBER);
 
-    runDeposit(bank, accounts[1]);                         // 뮤텍스 적용 계좌 입금
-    runDeposit(bankWithoutMutex, accountsWithoutMutex[1]); // 뮤텍스 미적용 계좌 입금
+    runDeposit(bank, accounts);                         // 뮤텍스 적용 계좌 입금
+    runDeposit(bankWithoutMutex, accountsWithoutMutex); // 뮤텍스 미적용 계좌 입금
     printAccounts(bank, accounts, "Mutex 적용 계좌 입금");
     printAccounts(bankWithoutMutex, accountsWithoutMutex, "Mutex 미적용 계좌 입금");
     std::cout << "=========================================" << std::endl;
