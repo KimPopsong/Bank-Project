@@ -10,9 +10,7 @@ std::string Bank::makeAccountNumber()
 {
     static thread_local std::mt19937_64 gen(std::random_device{}());
 
-    std::uniform_int_distribution<long long> dist(
-        10000000000000LL,
-        99999999999999LL);
+    std::uniform_int_distribution<long long> dist(10000000000000LL, 99999999999999LL);
 
     return std::to_string(dist(gen));
 }

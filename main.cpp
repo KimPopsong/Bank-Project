@@ -41,10 +41,10 @@ void runTransferMoney(BankType& bk, const std::string& accountFrom, const std::s
 
     for (int i = 0; i < THREAD_NUMBER; ++i) {
         threads.emplace_back([&bk, &accountFrom, &accountTo]() {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
+            for (int j = 0; j < LOOP_NUMBER; ++j) {
                 bk.transferMoney(accountFrom, accountTo, 1);
-            } });
+            }
+        });
     }
 
     for (auto& thread : threads) {
@@ -62,28 +62,28 @@ void runConcurrentTransactions(BankType& bk, const std::string& account1, const 
 
     for (int i = 0; i < THREAD_NUMBER; ++i) {
         threadDeposit.emplace_back([&bk, &account1]() {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
+            for (int j = 0; j < LOOP_NUMBER; ++j) {
                 bk.depositMoney(account1, 1);
-            } });
+            }
+        });
 
         threadWithdraw.emplace_back([&bk, &account1]() {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
+            for (int j = 0; j < LOOP_NUMBER; ++j) {
                 bk.withdrawMoney(account1, 1);
-            } });
+            }
+        });
 
         threadTransferMoneyFromOneToTwo.emplace_back([&bk, &account1, &account2]() {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
+            for (int j = 0; j < LOOP_NUMBER; ++j) {
                 bk.transferMoney(account1, account2, 1);
-            } });
+            }
+        });
 
         threadTransferMoneyFromTwoToOne.emplace_back([&bk, &account2, &account1]() {
-            for (int j = 0; j < LOOP_NUMBER; ++j)
-            {
+            for (int j = 0; j < LOOP_NUMBER; ++j) {
                 bk.transferMoney(account2, account1, 1);
-            } });
+            }
+        });
     }
 
     for (auto& thread : threadDeposit) {
@@ -138,8 +138,7 @@ int main()
     std::map<int, std::string> accounts;
     std::map<int, std::string> accountsWithoutMutex;
 
-    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) // 계좌 개설
-    {
+    for (int i = 1; i <= MAX_ACCOUNT_NUMBER; i++) { // 계좌 개설
         accounts[i] = bank.accountOpen(i, std::string("뮤텍스 적용 계좌") + std::to_string(i));
         accountsWithoutMutex[i] = bankWithoutMutex.accountOpen(i, std::string("뮤텍스 미적용 계좌") + std::to_string(i));
     }
