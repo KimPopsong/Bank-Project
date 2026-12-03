@@ -6,6 +6,14 @@
 
 using namespace Idis;
 
+Bank::Bank(std::string bankName, std::string bankCode)
+    : _bankName(bankName)
+    , _bankCode(bankCode)
+    , _accounts()
+{
+
+}
+
 std::string Bank::makeAccountNumber()
 {
     static thread_local std::mt19937_64 gen(std::random_device{}());
@@ -99,7 +107,7 @@ std::string Bank::accountOpen(long ownerId, std::string ownerName)
         std::string accountNumber = makeAccountNumber();
 
         std::lock_guard<std::mutex> lock(_accountsMutex);
-        if (_accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
+        if (_accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber, 0).second) {
             return accountNumber;
         }
     }
