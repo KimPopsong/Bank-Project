@@ -37,7 +37,7 @@ namespace Idis
         /**
          매개변수가 있는 생성자
          */
-        BankAccountWithoutMutex(long ownerId, std::string ownerName, std::string accountNumber) : _ownerId(ownerId), _ownerName(ownerName), _accountNumber(accountNumber) {};
+        BankAccountWithoutMutex(long ownerId, std::string ownerName, std::string accountNumber, std::int64_t balance);
 
         /**
          복사 생성자.
@@ -60,7 +60,7 @@ namespace Idis
         long _ownerId;
         std::string _ownerName;
         std::string _accountNumber;
-        std::int64_t _balance = 0L;
+        std::int64_t _balance;
 
     public:
         std::int64_t getBalance() const;

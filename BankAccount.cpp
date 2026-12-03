@@ -9,6 +9,7 @@ BankAccount::BankAccount(long ownerId, std::string ownerName, std::string accoun
     , _ownerName(ownerName)
     , _accountNumber(accountNumber)
     , _balance(balance)
+    , _accountMutex()
  {
 
  }

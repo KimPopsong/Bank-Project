@@ -6,6 +6,15 @@
 
 using namespace Idis;
 
+BankAccountWithoutMutex::BankAccountWithoutMutex(long ownerId, std::string ownerName, std::string accountNumber, std::int64_t balance)
+    : _ownerId(ownerId)
+    , _ownerName(ownerName)
+    , _accountNumber(accountNumber)
+    , _balance(balance)
+ {
+
+ }
+
 std::int64_t BankAccountWithoutMutex::getBalance() const
 {
     return _balance;

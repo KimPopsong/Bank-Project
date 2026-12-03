@@ -63,8 +63,8 @@ namespace Idis
     private:
         std::string _bankName;
         std::string _bankCode;
-        std::mutex _accountsMutex;
         std::map<std::string, BankAccount> _accounts;
+        std::mutex _accountsMutex;
         std::string makeAccountNumber();
 
     public:

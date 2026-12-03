@@ -40,7 +40,7 @@ namespace Idis
         /**
          매개변수가 있는 생성자
         */
-        BankWithoutMutex(std::string bankName, std::string bankCode) : _bankName(bankName), _bankCode(bankCode) {};
+        BankWithoutMutex(std::string bankName, std::string bankCode);
 
         /**
          복사 생성자.

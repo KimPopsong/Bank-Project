@@ -10,6 +10,7 @@ Bank::Bank(std::string bankName, std::string bankCode)
     : _bankName(bankName)
     , _bankCode(bankCode)
     , _accounts()
+    , _accountsMutex()
 {
 
 }
