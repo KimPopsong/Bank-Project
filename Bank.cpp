@@ -4,7 +4,7 @@
 
 /////////////////////////////////////////////////////////////////////////
 
-using namespace IDIS;
+using namespace Idis;
 
 std::string Bank::makeAccountNumber()
 {

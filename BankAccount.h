@@ -20,7 +20,7 @@
  아이디스 기본 네임스페이스.
  */
 
-namespace IDIS
+namespace Idis
 {
 
     class BankAccount
@@ -72,7 +72,7 @@ namespace IDIS
         //@}
     };
 
-} // namespace IDIS
+} // namespace Idis
 
 /////////////////////////////////////////////////////////////////////////
 #endif // _BANK_ACCOUNT_H

@@ -2,7 +2,7 @@
                          //<---한줄 띄우고.
 //////////////////////////////////////////////////////////////// <---코드 섹션 나눔.
 
-using namespace IDIS;
+using namespace Idis;
 
 std::int64_t BankAccount::getBalance() const
 {

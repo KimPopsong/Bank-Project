@@ -22,7 +22,7 @@
  아이디스 기본 네임스페이스.
  */
 
-namespace IDIS
+namespace Idis
 {
 
     class BankWithoutMutex
@@ -74,7 +74,7 @@ namespace IDIS
                                                                               //@}
     };
 
-}; // namespace IDIS
+}; // namespace Idis
 
 /////////////////////////////////////////////////////////////////////////
 

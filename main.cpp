@@ -8,7 +8,7 @@
 
 /////////////////////////////////////////////////////////////////////////
 
-using namespace IDIS;
+using namespace Idis;
 
 const int THREAD_NUMBER = 10;
 const int LOOP_NUMBER = 1000;
