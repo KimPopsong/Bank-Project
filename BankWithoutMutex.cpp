@@ -17,9 +17,9 @@ std::string BankWithoutMutex::makeAccountNumber()
 
 std::int64_t BankWithoutMutex::getBalance(std::string accountNumber) const
 {
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -34,10 +34,10 @@ bool BankWithoutMutex::transferMoney(std::string from, std::string to, int64_t a
         return false;
     }
 
-    auto fromIter = accounts.find(from);
-    auto toIter = accounts.find(to);
+    auto fromIter = _accounts.find(from);
+    auto toIter = _accounts.find(to);
 
-    if (fromIter == accounts.end() || toIter == accounts.end()) {
+    if (fromIter == _accounts.end() || toIter == _accounts.end()) {
         return false;
     }
 
@@ -59,9 +59,9 @@ bool BankWithoutMutex::depositMoney(std::string accountNumber, int64_t amount)
         return false;
     }
 
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -76,9 +76,9 @@ bool BankWithoutMutex::withdrawMoney(std::string accountNumber, int64_t amount)
         return false;
     }
 
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -92,7 +92,7 @@ std::string BankWithoutMutex::accountOpen(long ownerId, std::string ownerName)
     while (true) {
         std::string accountNumber = makeAccountNumber();
 
-        if (accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
+        if (_accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
             return accountNumber;
         }
     }

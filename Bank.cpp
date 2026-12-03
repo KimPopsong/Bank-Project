@@ -17,9 +17,9 @@ std::string Bank::makeAccountNumber()
 
 std::int64_t Bank::getBalance(std::string accountNumber) const
 {
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -34,10 +34,10 @@ bool Bank::transferMoney(std::string from, std::string to, int64_t amount)
         return false;
     }
 
-    auto fromIter = accounts.find(from);
-    auto toIter = accounts.find(to);
+    auto fromIter = _accounts.find(from);
+    auto toIter = _accounts.find(to);
 
-    if (fromIter == accounts.end() || toIter == accounts.end()) {
+    if (fromIter == _accounts.end() || toIter == _accounts.end()) {
         return false;
     }
 
@@ -57,11 +57,11 @@ bool Bank::depositMoney(std::string accountNumber, int64_t amount)
         return false;
     }
 
-    std::unique_lock<std::mutex> lock(accountsMutex);
+    std::unique_lock<std::mutex> lock(_accountsMutex);
 
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -78,11 +78,11 @@ bool Bank::withdrawMoney(std::string accountNumber, int64_t amount)
         return false;
     }
 
-    std::unique_lock<std::mutex> lock(accountsMutex);
+    std::unique_lock<std::mutex> lock(_accountsMutex);
 
-    auto accountIter = accounts.find(accountNumber);
+    auto accountIter = _accounts.find(accountNumber);
 
-    if (accountIter == accounts.end()) {
+    if (accountIter == _accounts.end()) {
         return false;
     }
 
@@ -98,8 +98,8 @@ std::string Bank::accountOpen(long ownerId, std::string ownerName)
     while (true) {
         std::string accountNumber = makeAccountNumber();
 
-        std::lock_guard<std::mutex> lock(accountsMutex);
-        if (accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
+        std::lock_guard<std::mutex> lock(_accountsMutex);
+        if (_accounts.try_emplace(accountNumber, ownerId, ownerName, accountNumber).second) {
             return accountNumber;
         }
     }

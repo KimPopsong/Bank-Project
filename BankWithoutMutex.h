@@ -40,7 +40,7 @@ namespace IDIS
         /**
          매개변수가 있는 생성자
         */
-        BankWithoutMutex(std::string bankName, std::string bankCode) : bankName(bankName), bankCode(bankCode) {};
+        BankWithoutMutex(std::string bankName, std::string bankCode) : _bankName(bankName), _bankCode(bankCode) {};
 
         /**
          복사 생성자.
@@ -60,9 +60,9 @@ namespace IDIS
          */
         //@{
     private:
-        std::string bankName;
-        std::string bankCode;
-        std::map<std::string, BankAccountWithoutMutex> accounts;
+        std::string _bankName;
+        std::string _bankCode;
+        std::map<std::string, BankAccountWithoutMutex> _accounts;
         std::string makeAccountNumber();
 
     public:

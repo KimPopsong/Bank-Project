@@ -8,7 +8,7 @@ using namespace IDIS;
 
 std::int64_t BankAccountWithoutMutex::getBalance() const
 {
-    return balance;
+    return _balance;
 }
 
 bool BankAccountWithoutMutex::transferTo(BankAccountWithoutMutex& toAccount, int64_t amount)
@@ -17,16 +17,16 @@ bool BankAccountWithoutMutex::transferTo(BankAccountWithoutMutex& toAccount, int
         return false;
     }
 
-    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount.balance) {
+    if (amount > std::numeric_limits<std::int64_t>::max() - toAccount._balance) {
         return false;
     }
 
-    if (amount > this->balance) {
+    if (amount > this->_balance) {
         return false;
     }
 
-    toAccount.balance += amount;
-    this->balance -= amount;
+    toAccount._balance += amount;
+    this->_balance -= amount;
 
     return true;
 }
@@ -37,11 +37,11 @@ bool BankAccountWithoutMutex::deposit(std::int64_t amount)
         return false;
     }
 
-    if (amount > std::numeric_limits<std::int64_t>::max() - balance) {
+    if (amount > std::numeric_limits<std::int64_t>::max() - _balance) {
         return false;
     }
 
-    balance += amount;
+    _balance += amount;
 
     return true;
 }
@@ -52,11 +52,11 @@ bool BankAccountWithoutMutex::withdraw(std::int64_t amount)
         return false;
     }
 
-    if (amount > balance) {
+    if (amount > _balance) {
         return false;
     }
 
-    balance -= amount;
+    _balance -= amount;
 
     return true;
 }
