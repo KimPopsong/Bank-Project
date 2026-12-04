@@ -28,6 +28,25 @@
 - 이벤트 핸들러
     - 구조
         - 카메라 여러 대 - 이벤트 매니저 - 이벤트
+        - EventSystem/
+            ├── main.cpp
+            │
+            ├── event/
+            │   ├── Event.h
+            │   ├── EventManager.h
+            │   └── EventManager.cpp
+            │
+            ├── device/
+            │   ├── Camera.h
+            │   └── Camera.cpp
+            │
+            └── handler/
+                ├── Recorder.h
+                ├── Recorder.cpp
+                ├── Alarm.h
+                ├── Alarm.cpp
+                ├── Display.h
+                └── Display.cpp
     - 카메라
         - 이벤트 발생
     - 이벤트 매니저
