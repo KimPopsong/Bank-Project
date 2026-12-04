@@ -44,7 +44,9 @@ namespace Idis {
         //@{
     private:
     public:
-        void emit(EventType event);
+        int subscribe();
+        void unsubscribe();
+        void emit(const Event& event);
         //@}
     };
 

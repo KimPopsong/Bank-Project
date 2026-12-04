@@ -19,7 +19,7 @@ void App::run()
 
 void App::receiveEvent(const Event& event)
 {
-    _eventManager.emit(event); // TODO
+    _eventManager.emit(event);
 }
 
 

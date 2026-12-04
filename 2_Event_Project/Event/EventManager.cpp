@@ -8,7 +8,7 @@ EventManager::EventManager()
 {
 }
 
-void EventManager::emit(EventType event)
+void EventManager::emit(const Event& event)
 {
 }
 
