@@ -10,9 +10,9 @@ BankAccount::BankAccount(long ownerId, std::string ownerName, std::string accoun
     , _accountNumber(accountNumber)
     , _balance(balance)
     , _accountMutex()
- {
+{
 
- }
+}
 
 std::int64_t BankAccount::getBalance() const
 {

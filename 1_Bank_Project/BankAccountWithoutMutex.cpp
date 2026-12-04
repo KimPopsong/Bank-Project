@@ -11,9 +11,9 @@ BankAccountWithoutMutex::BankAccountWithoutMutex(long ownerId, std::string owner
     , _ownerName(ownerName)
     , _accountNumber(accountNumber)
     , _balance(balance)
- {
+{
 
- }
+}
 
 std::int64_t BankAccountWithoutMutex::getBalance() const
 {

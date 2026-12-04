@@ -9,6 +9,8 @@ AccessModifierOffset: -4
 ColumnLimit: 0
 DerivePointerAlignment: false
 ReferenceAlignment: Left
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
 BreakBeforeBraces: Custom
 BraceWrapping:
   AfterCaseLabel: false
