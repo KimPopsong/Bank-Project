@@ -71,6 +71,7 @@ namespace Idis {
         //@{
     private:
     public:
+        void run();
         //@}
     };
 
