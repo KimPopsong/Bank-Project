@@ -27,11 +27,22 @@
 ---
 - 이벤트 핸들러
     - 구조
-        - 카메라 여러 대 -> 이벤트 생성 -> 이벤트 매니저 - 이벤트 처리
+        - Camera 1 ──┐
+          Camera 2 ──┼─→ App
+          Camera 3 ──┘     │
+                              ├── EventManager
+                              │       │
+                              │       ├── Callback → Recorder
+                              │       ├── Callback → Alarm
+                              │       └── Callback → Display
+                              │
+                              ├── Recorder
+                              ├── Alarm
+                              └── Display
         - EventSystem/
             ├── main.cpp
-            ├── DVR.h
-            ├── DVR.cpp
+            ├── App.h
+            ├── App.cpp
             │
             ├── event/
             │   ├── Event.h
@@ -39,16 +50,14 @@
             │   └── EventManager.cpp
             │
             ├── device/
-            │   ├── Camera.h
-            │   └── Camera.cpp
-            │
-            └── handler/
-                ├── Recorder.h
-                ├── Recorder.cpp
-                ├── Alarm.h
-                ├── Alarm.cpp
-                ├── Display.h
-                └── Display.cpp
+                 ├── Camera.h
+                 └── Camera.cpp
+                 ├── Recorder.h
+                 ├── Recorder.cpp
+                 ├── Alarm.h
+                 ├── Alarm.cpp
+                 ├── Display.h
+                 └── Display.cpp
     - 카메라
         - 이벤트 발생
     - 이벤트 매니저

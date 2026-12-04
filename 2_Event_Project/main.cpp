@@ -1,11 +1,11 @@
-#include "DVR.h"
+#include "App.h"
 
 using namespace Idis;
 
 int main()
 {
-    DVR dvr;
-    dvr.run();
+    App app;
+    app.run();
 
     return 0;
 }

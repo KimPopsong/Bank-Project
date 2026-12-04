@@ -1,16 +1,29 @@
-#include "DVR.h"
+#include "App.h"
 
 ////////////////////////////////////////////////////////////////
 
 using namespace Idis;
 
-DVR::DVR()
+App::App()
     : _cameras()
     , _eventManager()
     , _recorder()
     , _alarm()
     , _display()
 {
+}
+
+bool App::init()
+{
+}
+
+void App::cleanup()
+{
+}
+
+void App::receiveEvent(Event event)
+{
+    _eventManager.receiveEvent(event);  // TODO
 }
 
 

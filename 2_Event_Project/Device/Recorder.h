@@ -1,5 +1,5 @@
-#ifndef _EVENT_H
-#define _EVENT_H
+#ifndef _Recorder_H
+#define _Recorder_H
 ////////////////////////////////////////////////////////////////
 
 // MS compatible compilers support #pragma once.
@@ -16,10 +16,15 @@
  */
 
 namespace Idis {
+
+    class Recorder
+    {
+    };
+
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////
-#endif // _EVENT_H
+#endif // _Recorder_H
 
 
 // <EOF>

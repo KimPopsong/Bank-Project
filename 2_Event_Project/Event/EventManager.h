@@ -1,5 +1,5 @@
-#ifndef _CAMERA_H
-#define _CAMERA_H
+#ifndef _EVENT_MANAGER_H
+#define _EVENT_MANAGER_H
 ////////////////////////////////////////////////////////////////
 
 // MS compatible compilers support #pragma once.
@@ -16,10 +16,15 @@
  */
 
 namespace Idis {
+
+    class EventManager
+    {
+    };
+    
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////
-#endif // _CAMERA_H
+#endif // _EVENT_MANAGER_H
 
 
 // <EOF>

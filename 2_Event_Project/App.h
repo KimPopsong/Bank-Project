@@ -1,5 +1,5 @@
-#ifndef _DVR_H
-#define _DVR_H
+#ifndef _APP_H
+#define _APP_H
 ////////////////////////////////////////////////////////////////
 
 // MS compatible compilers support #pragma once.
@@ -26,7 +26,7 @@
 
 namespace Idis {
 
-    class DVR
+    class App
     {
         /**
          @name 생성 및 소멸.
@@ -36,12 +36,12 @@ namespace Idis {
         /**
          기본 생성자.
          */
-        DVR();
+        App();
 
         /**
          소멸자.
          */
-        virtual ~DVR();
+        virtual ~App();
         //@}
 
         /**
@@ -74,13 +74,14 @@ namespace Idis {
 
     public:
         void run();
+        void receiveEvent(Event event);
         //@}
     };
 
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////
-#endif // _DVR_H
+#endif // _APP_H
 
 
 // <EOF>
