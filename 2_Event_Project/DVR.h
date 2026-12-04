@@ -7,9 +7,13 @@
 #pragma once
 #endif
 
+#include <map>
+
 #include "Alarm.h"
+#include "Camera.h"
 #include "Display.h"
 #include "Event.h"
+#include "EventManager.h"
 #include "Recorder.h"
 
 ////////////////////////////////////////////////////////////////
@@ -62,6 +66,7 @@ namespace Idis {
         //@}
 
     private:
+        std::map<int, Camera> _cameras;
         EventManager _eventManager;
         Recorder _recorder;
         Alarm _alarm;
