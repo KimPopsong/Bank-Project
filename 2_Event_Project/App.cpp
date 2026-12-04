@@ -13,17 +13,13 @@ App::App()
 {
 }
 
-bool App::init()
+void App::run()
 {
 }
 
-void App::cleanup()
+void App::receiveEvent(const Event& event)
 {
-}
-
-void App::receiveEvent(Event event)
-{
-    _eventManager.receiveEvent(event);  // TODO
+    _eventManager.emit(event); // TODO
 }
 
 

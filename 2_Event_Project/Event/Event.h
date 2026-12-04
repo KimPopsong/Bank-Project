@@ -8,6 +8,7 @@
 #endif
 
 #include <chrono>
+#include <cstdint>
 
 ////////////////////////////////////////////////////////////////
 
@@ -19,30 +20,54 @@
 
 namespace Idis {
 
+    /**
+    @name 전방 선언 (Forward Declaration).
+    */
+    //@{
+    enum class EventType;
+    //@}
+
     class Event
     {
+
         /**
-         @name 상수.
+        @name 생성 및 소멸.
         */
         //@{
     public:
-        enum class EventType {
-            CONNECTED,
-            DISCONNECTED,
-            MOTION_DETECTED,
-            MOTION_ENDED,
-            VIDEO_LOSS,
-            VIDEO_RECOVERED
-        };
+        /**
+         기본 생성자.
+         */
+        Event() = delete;
+
+        Event(int64_t cameraId, EventType EventType);
+
+        /**
+         소멸자.
+         */
+        virtual ~Event();
+        //@}
 
         /**
         @name 속성.
         */
         //@{
     private:
-        int _cameraId;
+        int64_t _cameraId;
         EventType _eventType;
         std::chrono::system_clock::time_point _timestamp;
+    public:
+        EventType getEventType();
+        //@}
+    };
+
+    enum class EventType {
+        CONNECTED,
+        DISCONNECTED,
+        MOTION_DETECTED,
+        MOTION_ENDED,
+        VIDEO_LOSS,
+        VIDEO_RECOVERED
     };
 
 } // end of Idis

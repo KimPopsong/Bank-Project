@@ -7,6 +7,8 @@
 #pragma once
 #endif
 
+#include "Event.h"
+
 ////////////////////////////////////////////////////////////////
 
 /**
@@ -19,8 +21,33 @@ namespace Idis {
 
     class EventManager
     {
+
+        /**
+         @name 생성 및 소멸.
+         */
+        //@{
+    public:
+        /**
+         기본 생성자.
+         */
+        EventManager();
+
+        /**
+         소멸자.
+         */
+        virtual ~EventManager();
+        //@}
+
+        /**
+        @name 속성.
+        */
+        //@{
+    private:
+    public:
+        void emit(EventType event);
+        //@}
     };
-    
+
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////

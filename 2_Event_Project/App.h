@@ -45,36 +45,18 @@ namespace Idis {
         //@}
 
         /**
-         @name 초기화 및 종료.
-         */
+        @name 속성.
+        */
         //@{
-    public:
-        bool init();
-        void cleanup();
-        //@}
-
-        /**
-         @name 상수.
-         */
-        //@{
-    public:
-        enum LinkStatus {
-            LINK_UNKNOWN = 0,
-            LINK_UP,
-            LINK_DOWN,
-        };
-        //@}
-
     private:
         std::map<int, Camera> _cameras;
         EventManager _eventManager;
         Recorder _recorder;
         Alarm _alarm;
         Display _display;
-
     public:
         void run();
-        void receiveEvent(Event event);
+        void receiveEvent(const Event& event);
         //@}
     };
 
