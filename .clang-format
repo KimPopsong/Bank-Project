@@ -6,6 +6,7 @@ MaxEmptyLinesToKeep: 2
 KeepEmptyLines:
   AtEndOfFile: true
 AccessModifierOffset: -4
+EmptyLineBeforeAccessModifier: Never
 ColumnLimit: 0
 DerivePointerAlignment: false
 ReferenceAlignment: Left
