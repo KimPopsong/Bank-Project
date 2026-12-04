@@ -14,7 +14,7 @@ BraceWrapping:
   AfterCaseLabel: false
   AfterClass: true
   AfterControlStatement: Never
-  AfterEnum: true
+  AfterEnum: false
   AfterExternBlock: true
   AfterFunction: true
   AfterNamespace: false
