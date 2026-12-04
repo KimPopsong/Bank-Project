@@ -1,0 +1,26 @@
+#ifndef _CAMERA_H
+#define _CAMERA_H
+////////////////////////////////////////////////////////////////
+
+// MS compatible compilers support #pragma once.
+#if defined(_MSC_VER) && (_MSC_VER >= 1020)
+#pragma once
+#endif
+
+////////////////////////////////////////////////////////////////
+
+/**
+ @namespace Idis
+
+ 아이디스 기본 네임스페이스.
+ */
+
+namespace Idis {
+} // end of Idis
+
+////////////////////////////////////////////////////////////////
+#endif // _CAMERA_H
+
+
+// <EOF>
+
