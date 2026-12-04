@@ -1,6 +1,10 @@
 BasedOnStyle: LLVM
 IndentWidth: 4
 NamespaceIndentation: All
+FixNamespaceComments: false
+MaxEmptyLinesToKeep: 2
+KeepEmptyLines:
+  AtEndOfFile: true
 AccessModifierOffset: -4
 ColumnLimit: 0
 DerivePointerAlignment: false
@@ -13,7 +17,7 @@ BraceWrapping:
   AfterEnum: true
   AfterExternBlock: true
   AfterFunction: true
-  AfterNamespace: true
+  AfterNamespace: false
   AfterObjCDeclaration: true
   AfterStruct: true
   AfterUnion: true
