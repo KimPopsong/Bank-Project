@@ -7,6 +7,11 @@
 #pragma once
 #endif
 
+#include "Alarm.h"
+#include "Display.h"
+#include "Event.h"
+#include "Recorder.h"
+
 ////////////////////////////////////////////////////////////////
 
 /**
@@ -49,27 +54,19 @@ namespace Idis {
          */
         //@{
     public:
-        enum LinkStatus
-        {
+        enum LinkStatus {
             LINK_UNKNOWN = 0,
             LINK_UP,
             LINK_DOWN,
         };
         //@}
 
-        /**
-         @name 데이터-타입 재정의.
-         */
-        //@{
-    public:
-        typedef boost::shared_ptr<G2EthernetInterface> G2EthernetInterfaceSP;
-        //@}
-
-        /**
-         @name 속성.
-            */
-        //@{
     private:
+        EventManager _eventManager;
+        Recorder _recorder;
+        Alarm _alarm;
+        Display _display;
+
     public:
         void run();
         //@}
